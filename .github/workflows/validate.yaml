@@ -1,4 +1,4 @@
-name: Validate with HACS
+name: Marketplace validation
 
 on:
   push:
@@ -15,12 +15,14 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: Check HACS repository settings
+      - name: Check Marketplace repository settings
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY" --jq \
-            'if .has_issues and (.topics | length > 0) then true else error("HACS requires enabled issues and repository topics") end'
-      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main
+            'if .has_issues and (.topics | length > 0) then true else error("The Marketplace catalog requires enabled issues and repository topics") end'
+      # The Marketplace validation action kept the name it had in HACS.
+      - name: Marketplace validation
+        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main
         with:
           category: integration

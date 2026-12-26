@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ELK-BLEDOM を追加",
+        "data": {
+          "address": "MACアドレス"
+        }
+      },
+      "manual": {
+        "title": "Bluetooth MACアドレスを入力",
+        "data": {
+          "address": "MACアドレス"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "遅延（秒）",
+          "name": "名前"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Elkbledom に接続できませんでした"
+    },
+    "abort": {
+      "not_supported": "Elkbledom デバイスはサポートされていません"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ELK-BLEDOM オプション",
+        "data": {
+          "reset": "点灯時に色をリセットする",
+          "delay": "遅延（秒）"
+        }
+      }
+    }
+  }
+}

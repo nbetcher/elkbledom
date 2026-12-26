@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加 ELK-BLEDOM",
+        "data": {
+          "address": "MAC 地址"
+        }
+      },
+      "manual": {
+        "title": "输入蓝牙 MAC 地址",
+        "data": {
+          "address": "MAC 地址"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "延迟（秒）",
+          "name": "名称"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到 Elkbledom"
+    },
+    "abort": {
+      "not_supported": "不支持 Elkbledom 设备"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ELK-BLEDOM 选项",
+        "data": {
+          "reset": "开灯时重置颜色",
+          "delay": "延迟（秒）"
+        }
+      }
+    }
+  }
+}

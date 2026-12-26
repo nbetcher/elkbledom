@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lägg till ELK-BLEDOM",
+        "data": {
+          "address": "MAC-adress"
+        }
+      },
+      "manual": {
+        "title": "Ange Bluetooth MAC-adress",
+        "data": {
+          "address": "MAC-adress"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "Fördröjning (sekunder)",
+          "name": "Namn"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunde inte ansluta till Elkbledom"
+    },
+    "abort": {
+      "not_supported": "Elkbledom-enheten stöds inte"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ELK-BLEDOM-alternativ",
+        "data": {
+          "reset": "Återställ färgen när lampan tänds",
+          "delay": "Fördröjning (sekunder)"
+        }
+      }
+    }
+  }
+}

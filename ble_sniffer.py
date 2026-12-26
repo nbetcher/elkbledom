@@ -64,7 +64,11 @@ class BLESniffer:
         print(f"{'='*70}\n")
         
         input("Press ENTER when ready to start monitoring...")
-        
+
+        # Defined before the connection attempt: the summary below reads it even
+        # when connecting fails.
+        notification_count = 0
+
         try:
             async with BleakClient(address, timeout=20.0) as client:
                 print(f"\n✓ Connected to {address}")
@@ -81,8 +85,6 @@ class BLESniffer:
                         self.log(f"Char: {char.uuid} (Handle: {char.handle}, {props})")
                 
                 # Notification handler
-                notification_count = 0
-                
                 def notification_handler(sender, data):
                     nonlocal notification_count
                     notification_count += 1

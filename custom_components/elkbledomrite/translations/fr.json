@@ -1,0 +1,40 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Sélectionner une lumière Elkbledom.",
+                "data": {
+                    "address": "Adresse MAC Bluetooth"
+                }
+            },
+            "manual": {
+                "title": "Entrer une adresse MAC Bluetooth",
+                "data": {
+                    "address": "Adresse MAC Bluetooth"
+                }
+            },
+            "settings": {
+                "data": {
+                    "delay": "Temps d'attente pour la déconnexion en secondes(0 pour ne jamais se déconnecter)",
+                    "name": "Nom"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Echec de la connexion à Elkbledom"
+        },
+        "abort": {
+            "not_supported": "La lumière ElkBledom n'est pas prise en charge"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "reset": "Réinitialiser la couleur à l'allumage",
+                    "delay": "Temps d'attente pour la déconnexion en secondes(0 pour ne jamais se déconnecter)"
+                }
+            }
+        }
+    }
+}

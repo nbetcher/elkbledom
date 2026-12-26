@@ -1,0 +1,40 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Elige una tira led. Asegurate de que la luz esté lista y cerca para la validacion.",
+                "data": {
+                    "address": "Direccion MAC Bluetooth"
+                }
+            },
+            "manual": {
+                "title": "Introduce la direccion MAC del Bluetooth",
+                "data": {
+                    "address": "Direccion MAC Bluetooth"
+                }
+            },
+            "settings": {
+                "data": {
+                    "delay": "Tiempo de espera para desconexión en segundos (0 para no desconectar nunca)",
+                    "name": "Nombre"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "No se puede conectar con la tira led"
+        },
+        "abort": {
+            "not_supported": "Tira led no soportada"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "reset": "Resetear color cuando se encienda el led",
+                    "delay": "Tiempo de espera para desconexión en segundos (0 para no desconectar nunca)"
+                }
+            }
+        }
+    }
+}

@@ -1,7 +1,5 @@
 """Build a reproducible flat integration ZIP and verify every archived byte."""
 
-from __future__ import annotations
-
 import argparse
 import hashlib
 import json
@@ -9,13 +7,13 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENT = ROOT / "custom_components" / "elkbledom"
+COMPONENT = ROOT / "custom_components" / "elkbledomrite"
 
 
 def build_release(output: Path | None = None) -> Path:
     """Build from the current component tree without replacing prior artifacts."""
     version = json.loads((COMPONENT / "manifest.json").read_text(encoding="utf-8"))["version"]
-    destination = output or ROOT / "dist" / f"elkbledom-{version}.zip"
+    destination = output or ROOT / "dist" / f"elkbledomrite-{version}.zip"
     files = {
         path.relative_to(COMPONENT).as_posix(): path.read_bytes()
         for path in sorted(COMPONENT.rglob("*"))

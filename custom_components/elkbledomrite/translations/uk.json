@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Додати ELK-BLEDOM",
+        "data": {
+          "address": "MAC-адреса"
+        }
+      },
+      "manual": {
+        "title": "Введіть MAC-адресу Bluetooth",
+        "data": {
+          "address": "MAC-адреса"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "Затримка (секунди)",
+          "name": "Назва"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдалося підключитися до Elkbledom"
+    },
+    "abort": {
+      "not_supported": "Пристрій Elkbledom не підтримується"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметри ELK-BLEDOM",
+        "data": {
+          "reset": "Скидати колір під час увімкнення",
+          "delay": "Затримка (секунди)"
+        }
+      }
+    }
+  }
+}

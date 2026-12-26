@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ELK-BLEDOM hinzufügen",
+        "data": {
+          "address": "MAC-Adresse"
+        }
+      },
+      "manual": {
+        "title": "Bluetooth-MAC-Adresse eingeben",
+        "data": {
+          "address": "MAC-Adresse",
+          "model": "Modell",
+          "effects_class": "Effektklasse"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "Verzögerung (Sekunden)",
+          "name": "Anzeigename"
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "model": "Modell",
+          "effects_class": "Effektklasse"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Elkbledom konnte nicht hergestellt werden"
+    },
+    "abort": {
+      "not_supported": "Elkbledom-Gerät wird nicht unterstützt"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ELK-BLEDOM-Optionen",
+        "data": {
+          "reset": "Farbe beim Einschalten zurücksetzen",
+          "delay": "Verzögerung (Sekunden)"
+        }
+      }
+    }
+  }
+}

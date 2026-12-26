@@ -1,7 +1,5 @@
 """Run validation inside a clean, versioned Home Assistant container."""
 
-from __future__ import annotations
-
 import argparse
 import re
 import subprocess
@@ -11,13 +9,23 @@ ROOT = Path(__file__).resolve().parents[1]
 IMAGE_REPOSITORY = "ghcr.io/home-assistant/home-assistant"
 VERSION_PATTERN = re.compile(r"[0-9]{4}\.[0-9]{1,2}\.[0-9]+")
 
+# The test package is released together with Home Assistant and brings pytest at
+# the version Home Assistant uses, so it always has to match the image.
+# mypy must not run from the source tree, or it mistakes the integration for a
+# part of Home Assistant.
 CONTAINER_SCRIPT = """
 set -eu
-uv pip install --system --index-strategy unsafe-best-match --requirement requirements_test.txt
-python -c 'import aiousbwatcher, bluetooth_adapters, homeassistant'
-ruff check --no-cache custom_components/elkbledom tests scripts
-ruff format --check --no-cache custom_components/elkbledom tests scripts
-python -m pytest -q -p no:cacheprovider
+uv pip install --system --index-strategy unsafe-best-match \\
+    "pytest-homeassistant[bluetooth]==${HOME_ASSISTANT_VERSION}" \\
+    --requirement requirements_test.txt
+ruff check --no-cache custom_components/elkbledomrite tests scripts
+ruff format --check --no-cache custom_components/elkbledomrite tests scripts
+(cd /tmp && MYPYPATH=/usr/src/homeassistant mypy \\
+    --config-file /workspace/pyproject.toml --cache-dir /tmp/mypy \\
+    /workspace/custom_components/elkbledomrite)
+python -m coverage run -m pytest -q -p no:cacheprovider
+python -m coverage report
+python -m coverage report --include '*/config_flow.py' --fail-under 100
 """.strip()
 
 
@@ -39,6 +47,10 @@ def docker_command(home_assistant_version: str, pull: str = "always") -> list[st
         "/workspace",
         "--env",
         "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "COVERAGE_FILE=/tmp/coverage",
+        "--env",
+        f"HOME_ASSISTANT_VERSION={home_assistant_version}",
         f"{IMAGE_REPOSITORY}:{home_assistant_version}",
         "/bin/sh",
         "-c",

@@ -2,7 +2,7 @@
 
 # ELK-BLEDOM Integration for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=nbetcher&repository=elkbledom&category=integration)
 [![GitHub Release](https://img.shields.io/github/release/nbetcher/elkbledom.svg)](https://github.com/nbetcher/elkbledom/releases)
 [![License](https://img.shields.io/github/license/nbetcher/elkbledom.svg)](LICENSE)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-donate-yellow.svg)](https://www.buymeacoffee.com/davecoderuiz)
@@ -83,22 +83,25 @@ This integration currently supports the following device models:
 
 ## Installation
 
-### Method 1: HACS (Recommended)
+### Method 1: Marketplace (Recommended)
 
-1. Open **HACS**, choose **Custom repositories**, and add `https://github.com/nbetcher/elkbledom` as an Integration.
-2. Search for **ElkBLEDOM** and select **Download**.
-3. Restart Home Assistant.
+The Marketplace is built into Home Assistant (it replaced HACS in 2026.11).
+
+1. Go to **Settings** > **Marketplace** and select **Add from link** in the upper-right corner.
+2. Under **GitHub link**, enter `https://github.com/nbetcher/elkbledom` and select **Add**.
+3. Open **ElkBLEDOMRite** in the list and select **Install**.
+4. Restart Home Assistant.
 
 ### Method 2: Manual Installation
 
 1. Download the latest release from [GitHub](https://github.com/nbetcher/elkbledom/releases)
-2. For a release integration ZIP, extract its contents into `config/custom_components/elkbledom/`. For GitHub's source-code ZIP, copy its `custom_components/elkbledom` folder into `config/custom_components/`.
+2. For a release integration ZIP, extract its contents into `config/custom_components/elkbledomrite/`. For GitHub's source-code ZIP, copy its `custom_components/elkbledomrite` folder into `config/custom_components/`.
 3. Restart Home Assistant
 
 ### Removal
 
-1. Remove every ElkBLEDOM config entry from **Settings → Devices & services**.
-2. Remove the integration in HACS, or delete `config/custom_components/elkbledom` for a manual install.
+1. Remove every ElkBLEDOMRite light from **Settings → Devices & services**.
+2. In **Settings** > **Marketplace**, open ElkBLEDOMRite, select the three dots menu and then **Uninstall**. For a manual install, delete `config/custom_components/elkbledomrite` instead.
 3. Restart Home Assistant.
 
 ---

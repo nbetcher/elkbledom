@@ -1,0 +1,40 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Vyberte si svetlo Elkbledom. Skontrolujte, či je svetlo v dohľade na overenie.",
+                "data": {
+                    "address": "Bluetooth MAC adresa"
+                }
+            },
+            "manual": {
+                "title": "Zadajte adresu MAC bluetooth",
+                "data": {
+                    "address": "Bluetooth MAC adresa"
+                }
+            },
+            "settings": {
+                "data": {
+                    "delay": "Oneskorenie odpojenia v sekundách(0 sa rovná nikdy sa neodpojí)",
+                    "name": "Názov"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Nedá sa pripojiť k Elbledom"
+        },
+        "abort": {
+            "not_supported": "Svetlo Elk Bledom nie je podporovane"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "reset": "Resetujte farbu po zapnutí LED",
+                    "delay": "Oneskorenie odpojenia v sekundách(0 sa rovná nikdy sa neodpojí)"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "number": {
+      "effect_speed": {
+        "default": "mdi:speedometer"
+      },
+      "mic_sensitivity": {
+        "default": "mdi:microphone-settings"
+      }
+    },
+    "select": {
+      "brightness_mode": {
+        "default": "mdi:brightness-6"
+      },
+      "mic_effect": {
+        "default": "mdi:music"
+      }
+    },
+    "switch": {
+      "microphone": {
+        "default": "mdi:microphone",
+        "state": {
+          "off": "mdi:microphone-off"
+        }
+      }
+    }
+  },
+  "services": {
+    "schedule_off": {
+      "service": "mdi:clock-end"
+    },
+    "schedule_on": {
+      "service": "mdi:clock-start"
+    },
+    "set_random_color": {
+      "service": "mdi:shuffle-variant"
+    },
+    "set_rgb_color": {
+      "service": "mdi:palette"
+    },
+    "sync_time": {
+      "service": "mdi:clock-check-outline"
+    }
+  }
+}

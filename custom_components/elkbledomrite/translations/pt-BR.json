@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adicionar ELK-BLEDOM",
+        "data": {
+          "address": "Endereço MAC"
+        }
+      },
+      "manual": {
+        "title": "Inserir endereço MAC do Bluetooth",
+        "data": {
+          "address": "Endereço MAC"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "Atraso (segundos)",
+          "name": "Nome"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível conectar ao Elkbledom"
+    },
+    "abort": {
+      "not_supported": "Dispositivo Elkbledom não suportado"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do ELK-BLEDOM",
+        "data": {
+          "reset": "Redefinir a cor ao ligar",
+          "delay": "Atraso (segundos)"
+        }
+      }
+    }
+  }
+}

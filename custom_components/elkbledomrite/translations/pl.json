@@ -1,0 +1,40 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Wybierz światło Elkbledom. Upewnij się, że masz je w zasięgu wzroku w celu weryfikacji.",
+                "data": {
+                    "address": "Adres MAC Bluetooth"
+                }
+            },
+            "manual": {
+                "title": "Wprowadź adres MAC Bluetooth",
+                "data": {
+                    "address": "Adres MAC Bluetooth"
+                }
+            },
+            "settings": {
+                "data": {
+                    "delay": "Czas oczekiwania na rozłączenie w sekundach (0, aby nigdy nie rozłączać)",
+                    "name": "Nazwa"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Nie można nawiązać połączenia ze światłem Elkbledom"
+        },
+        "abort": {
+            "not_supported": "Światło Elkbledom nie jest obsługiwane"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "reset": "Zresetuj kolor gdy LED się włączy",
+                    "delay": "Czas oczekiwania na rozłączenie w sekundach (0, aby nigdy nie rozłączać)"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,108 @@
+set_random_color:
+  target:
+    entity:
+      integration: elkbledomrite
+      domain: light
+  fields:
+    brightness:
+      default: 255
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: slider
+
+set_rgb_color:
+  target:
+    entity:
+      integration: elkbledomrite
+      domain: light
+  fields:
+    r:
+      required: true
+      example: 255
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: slider
+    g:
+      required: true
+      example: 128
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: slider
+    b:
+      required: true
+      example: 64
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: slider
+    brightness:
+      default: 255
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: slider
+
+sync_time:
+  target:
+    entity:
+      integration: elkbledomrite
+      domain: light
+
+schedule_on:
+  target:
+    entity:
+      integration: elkbledomrite
+      domain: light
+  fields: &schedule_fields
+    hour:
+      required: true
+      example: 7
+      selector:
+        number:
+          min: 0
+          max: 23
+          mode: box
+    minute:
+      required: true
+      example: 30
+      selector:
+        number:
+          min: 0
+          max: 59
+          mode: box
+    enabled:
+      default: true
+      selector:
+        boolean:
+    days:
+      default: ["all"]
+      selector:
+        select:
+          multiple: true
+          translation_key: schedule_days
+          options:
+            - monday
+            - tuesday
+            - wednesday
+            - thursday
+            - friday
+            - saturday
+            - sunday
+            - all
+            - week_days
+            - weekend_days
+
+schedule_off:
+  target:
+    entity:
+      integration: elkbledomrite
+      domain: light
+  fields: *schedule_fields

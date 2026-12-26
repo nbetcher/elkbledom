@@ -1,6 +1,7 @@
 """Regression tests for the documented BLE discovery utility."""
 
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
@@ -32,7 +33,7 @@ def test_btscan_honors_characteristic_write_properties(
         (SimpleNamespace(properties=["read"]), "not writable"),
     ],
 )
-def test_btscan_rejects_invalid_write_characteristics(characteristic, message: str) -> None:
+def test_btscan_rejects_invalid_write_characteristics(characteristic: Any, message: str) -> None:
     services = SimpleNamespace(get_characteristic=lambda _uuid: characteristic)
     client = SimpleNamespace(services=services)
 

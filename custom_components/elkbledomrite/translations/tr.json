@@ -1,0 +1,40 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Elkbledom ışığı seç. Doğrulama için ışığın görünür olmasını sağla.",
+                "data": {
+                    "address": "Bluetooth MAC adresi"
+                }
+            },
+            "manual": {
+                "title": "Bluetooth MAC adresini gir",
+                "data": {
+                    "address": "Bluetooth MAC adresi"
+                }
+            },
+            "settings": {
+                "data": {
+                    "delay": "Saniye cinsinden bağlantı kesme gecikmesi (0 hiçbir zaman bağlantıyı kesmez anlamına gelir)",
+                    "name": "Adı"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Elkbledom'a bağlanılamıyor"
+        },
+        "abort": {
+            "not_supported": "ElkBledom ışığı desteklenmiyor"
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "reset": "LED açıldığında renk sıfırlansın",
+                    "delay": "Saniye cinsinden bağlantı kesme gecikmesi (0 hiçbir zaman bağlantıyı kesmez anlamına gelir)"
+                }
+            }
+        }
+    }
+}

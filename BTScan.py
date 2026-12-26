@@ -33,14 +33,25 @@ def _write_response_required(client: BleakClient, characteristic: str) -> bool:
     raise ValueError(f"Characteristic {characteristic} is not writable")
 
 
+# Test values for the placeholders of a models.json template ("i" intensity,
+# "w"/"c" warm/cold percent). A template still holding placeholder strings
+# cannot be turned into bytes, so it has to be filled in before it is sent.
+TEMPLATE_TEST_VALUES = {"i": 50, "w": 50, "c": 50}
+
+
+def _fill_template(template: list) -> list:
+    """Return a sendable frame: every placeholder replaced by its test value."""
+    return [TEMPLATE_TEST_VALUES.get(x, 0) if isinstance(x, str) else x for x in template]
+
+
 # Load models.json to get all known commands
 def load_models_json():
     """Load all known models and extract unique commands"""
     # Try to find models.json in common locations
     possible_paths = [
-        Path(__file__).parent / "custom_components" / "elkbledom" / "models.json",
-        Path(__file__).parent.parent / "custom_components" / "elkbledom" / "models.json",
-        Path("custom_components/elkbledom/models.json"),
+        Path(__file__).parent / "custom_components" / "elkbledomrite" / "models.json",
+        Path(__file__).parent.parent / "custom_components" / "elkbledomrite" / "models.json",
+        Path("custom_components/elkbledomrite/models.json"),
         Path("models.json"),
     ]
     
@@ -619,12 +630,15 @@ class LEDStripDiscovery:
                                 print("\n[OK] Working turn on command found!\n")
                                 break
                     
+                    # Check the link first: a strip that dropped the connection has
+                    # not been proven to lack a turn on command. Raising reconnects
+                    # and runs the tests again (see the retry loop around this).
+                    if not client.is_connected:
+                        raise Exception("Connection lost during turn on tests")
+
                     if not found_turn_on:
                         print("\n[WARNING] No working turn on command found, cannot continue tests\n")
                         return
-                    
-                    if not client.is_connected:
-                        raise Exception("Connection lost during turn on tests")
                     
                     # Wait a bit before turn off tests
                     await asyncio.sleep(1)
@@ -807,10 +821,14 @@ class LEDStripDiscovery:
                             print("\n[WARNING] Connection lost, stopping tests...")
                             break
                         
-                        if await self.test_command(client, char_uuid, cmd, 
+                        # Known templates carry the "i" placeholder; send a filled-in
+                        # frame and keep the template so its position is not lost.
+                        frame = _fill_template(cmd)
+                        if await self.test_command(client, char_uuid, frame,
                                                   f"White #{idx} (known)", turn_on_first=turn_on_cmd):
                             self.test_results['working_commands']['white'].append({
-                                'command': cmd,
+                                'command': frame,
+                                'command_template': str(cmd),
                                 'description': f'Known white #{idx}',
                                 'type': 'known'
                             })
@@ -883,10 +901,14 @@ class LEDStripDiscovery:
                             print("\n[WARNING] Connection lost, stopping tests...")
                             break
                         
-                        if await self.test_command(client, char_uuid, cmd, 
+                        # Known templates carry the "w"/"c" placeholders; send a
+                        # filled-in frame and keep the template with their positions.
+                        frame = _fill_template(cmd)
+                        if await self.test_command(client, char_uuid, frame,
                                                   f"Color temp #{idx} (known)", turn_on_first=turn_on_cmd):
                             self.test_results['working_commands']['color_temp'].append({
-                                'command': cmd,
+                                'command': frame,
+                                'command_template': str(cmd),
                                 'description': f'Known color temp #{idx}',
                                 'type': 'known'
                             })
@@ -1160,6 +1182,8 @@ class LEDStripDiscovery:
                     cmd_hex = ' '.join(f'{b:02x}' for b in cmd_info['command'])
                     print(f"  - {cmd_info['description']}")
                     print(f"    Command: {cmd_hex}")
+                    if 'command_template' in cmd_info:
+                        print(f"    Template: {cmd_info['command_template']}")
                 else:
                     print(f"  - {cmd_info['description']}")
                     print(f"    Template: {cmd_info.get('command_template', 'N/A')}")
@@ -1174,6 +1198,8 @@ class LEDStripDiscovery:
                     cmd_hex = ' '.join(f'{b:02x}' for b in cmd_info['command'])
                     print(f"  - {cmd_info['description']}")
                     print(f"    Command: {cmd_hex}")
+                    if 'command_template' in cmd_info:
+                        print(f"    Template: {cmd_info['command_template']}")
                 else:
                     print(f"  - {cmd_info['description']}")
                     print(f"    Template: {cmd_info.get('command_template', 'N/A')}")

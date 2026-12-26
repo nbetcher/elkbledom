@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ELK-BLEDOM toevoegen",
+        "data": {
+          "address": "MAC-adres"
+        }
+      },
+      "manual": {
+        "title": "Voer Bluetooth MAC-adres in",
+        "data": {
+          "address": "MAC-adres"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "Vertraging (seconden)",
+          "name": "Naam"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met Elkbledom"
+    },
+    "abort": {
+      "not_supported": "Elkbledom-apparaat wordt niet ondersteund"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ELK-BLEDOM-opties",
+        "data": {
+          "reset": "Kleur resetten bij inschakelen",
+          "delay": "Vertraging (seconden)"
+        }
+      }
+    }
+  }
+}

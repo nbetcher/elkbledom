@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Přidat ELK-BLEDOM",
+        "data": {
+          "address": "MAC adresa"
+        }
+      },
+      "manual": {
+        "title": "Zadejte Bluetooth MAC adresu",
+        "data": {
+          "address": "MAC adresa"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "Zpoždění (sekundy)",
+          "name": "Název"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit k Elkbledom"
+    },
+    "abort": {
+      "not_supported": "Zařízení Elkbledom není podporováno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti ELK-BLEDOM",
+        "data": {
+          "reset": "Resetovat barvu při zapnutí světla",
+          "delay": "Zpoždění (sekundy)"
+        }
+      }
+    }
+  }
+}

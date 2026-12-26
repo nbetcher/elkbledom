@@ -1,0 +1,296 @@
+{
+    "config": {
+        "flow_title": "{name}",
+        "step": {
+            "user": {
+                "title": "Choose a light",
+                "data": {
+                    "address": "Light"
+                },
+                "data_description": {
+                    "address": "Lights found nearby. The one you pick will flash."
+                }
+            },
+            "bluetooth_confirm": {
+                "title": "Light found",
+                "description": "Do you want to set up {name}? The light will flash a few times so you can see which one it is, and then stay off."
+            },
+            "manual": {
+                "title": "Enter the address",
+                "data": {
+                    "address": "Bluetooth address",
+                    "model": "Model",
+                    "effects_class": "Effect list"
+                },
+                "data_description": {
+                    "address": "For example AA:BB:CC:DD:EE:FF. The light will flash.",
+                    "model": "Leave on Automatic unless the light does not respond.",
+                    "effects_class": "Leave on Automatic unless the effects are wrong."
+                }
+            },
+            "settings": {
+                "title": "Name the light",
+                "description": "The light just flashed {flashes} times and is now off.",
+                "data": {
+                    "name": "Name",
+                    "delay": "Connection timeout",
+                    "flash_again": "Flash again"
+                },
+                "data_description": {
+                    "name": "Say where it is, for example Kitchen shelf.",
+                    "delay": "Idle time before disconnecting. 0 means never.",
+                    "flash_again": "Turn this on if you did not see the light flash."
+                }
+            },
+            "reconfigure": {
+                "title": "Change the model",
+                "data": {
+                    "model": "Model",
+                    "effects_class": "Effect list"
+                },
+                "data_description": {
+                    "model": "Leave on Automatic unless the light does not respond.",
+                    "effects_class": "Leave on Automatic unless the effects are wrong."
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Could not connect. Check that the light is on, nearby and not connected to a phone app.",
+            "invalid_address": "This is not a valid Bluetooth address.",
+            "unknown": "Something went wrong. Try again.",
+            "unsupported_device": "This light answered, but it does not match the chosen model or is not supported. Try another model.",
+            "name_required": "Enter a name."
+        },
+        "abort": {
+            "already_configured": "This light is already set up.",
+            "not_connectable": "No Bluetooth adapter that can connect to this light is in range.",
+            "not_supported": "This light is not supported.",
+            "configured_in_original": "This light is already set up in the original ElkBLEDOM integration. Remove it there first. A light can only be controlled by one of them."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Options",
+                "data": {
+                    "reset": "Reset color at turn-on",
+                    "delay": "Connection timeout"
+                },
+                "data_description": {
+                    "reset": "Start with white each time the light turns on.",
+                    "delay": "Idle time before disconnecting. 0 means never."
+                }
+            }
+        }
+    },
+    "selector": {
+        "address": {
+            "options": {
+                "manual": "Enter an address by hand"
+            }
+        },
+        "model": {
+            "options": {
+                "automatic": "Automatic"
+            }
+        },
+        "effects_class": {
+            "options": {
+                "automatic": "Automatic"
+            }
+        },
+        "schedule_days": {
+            "options": {
+                "monday": "Monday",
+                "tuesday": "Tuesday",
+                "wednesday": "Wednesday",
+                "thursday": "Thursday",
+                "friday": "Friday",
+                "saturday": "Saturday",
+                "sunday": "Sunday",
+                "all": "Every day",
+                "week_days": "Monday to Friday",
+                "weekend_days": "Weekend"
+            }
+        }
+    },
+    "entity": {
+        "number": {
+            "effect_speed": {
+                "name": "Effect speed"
+            },
+            "mic_sensitivity": {
+                "name": "Microphone sensitivity"
+            }
+        },
+        "select": {
+            "brightness_mode": {
+                "name": "Brightness mode",
+                "state": {
+                    "auto": "Automatic",
+                    "rgb": "Dim the color",
+                    "native": "Use the light's own dimmer"
+                }
+            },
+            "mic_effect": {
+                "name": "Microphone effect",
+                "state": {
+                    "mic_energic": "Energetic",
+                    "mic_rhythm": "Rhythm",
+                    "mic_spectrum": "Spectrum",
+                    "mic_rolling": "Rolling",
+                    "mic_effect_4": "Effect 4",
+                    "mic_effect_5": "Effect 5",
+                    "mic_effect_6": "Effect 6",
+                    "mic_effect_7": "Effect 7"
+                }
+            }
+        },
+        "switch": {
+            "microphone": {
+                "name": "Microphone"
+            }
+        }
+    },
+    "services": {
+        "set_random_color": {
+            "name": "Set random color",
+            "description": "Turns the light on in a random color.",
+            "fields": {
+                "brightness": {
+                    "name": "Brightness",
+                    "description": "From 0 to 255."
+                }
+            }
+        },
+        "set_rgb_color": {
+            "name": "Set RGB color",
+            "description": "Turns the light on in the color you choose.",
+            "fields": {
+                "r": {
+                    "name": "Red",
+                    "description": "From 0 to 255."
+                },
+                "g": {
+                    "name": "Green",
+                    "description": "From 0 to 255."
+                },
+                "b": {
+                    "name": "Blue",
+                    "description": "From 0 to 255."
+                },
+                "brightness": {
+                    "name": "Brightness",
+                    "description": "From 0 to 255."
+                }
+            }
+        },
+        "sync_time": {
+            "name": "Sync time",
+            "description": "Sets the light's clock to the current time."
+        },
+        "schedule_on": {
+            "name": "Schedule turn-on",
+            "description": "Sets the light's own timer to turn it on.",
+            "fields": {
+                "hour": {
+                    "name": "Hour",
+                    "description": "From 0 to 23."
+                },
+                "minute": {
+                    "name": "Minute",
+                    "description": "From 0 to 59."
+                },
+                "enabled": {
+                    "name": "Enabled",
+                    "description": "Turn the timer on or off."
+                },
+                "days": {
+                    "name": "Days",
+                    "description": "Days the timer runs."
+                }
+            }
+        },
+        "schedule_off": {
+            "name": "Schedule turn-off",
+            "description": "Sets the light's own timer to turn it off.",
+            "fields": {
+                "hour": {
+                    "name": "Hour",
+                    "description": "From 0 to 23."
+                },
+                "minute": {
+                    "name": "Minute",
+                    "description": "From 0 to 59."
+                },
+                "enabled": {
+                    "name": "Enabled",
+                    "description": "Turn the timer on or off."
+                },
+                "days": {
+                    "name": "Days",
+                    "description": "Days the timer runs."
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "brightness_not_supported": {
+            "message": "The selected model of {name} does not support the chosen brightness mode"
+        },
+        "characteristic_missing": {
+            "message": "{name} does not offer the Bluetooth functions this integration needs. It may not be supported"
+        },
+        "color_temp_not_supported": {
+            "message": "The selected model of {name} does not support color temperature"
+        },
+        "command_not_supported": {
+            "message": "The selected model of {name} does not support this action"
+        },
+        "communication_failed": {
+            "message": "Could not talk to {name} over Bluetooth"
+        },
+        "connection_failed": {
+            "message": "Could not connect to {name} over Bluetooth"
+        },
+        "device_unreachable": {
+            "message": "Could not reach the light at {address}: {reason}"
+        },
+        "effect_speed_out_of_range": {
+            "message": "The effect speed of {name} must be a whole number from {minimum} to {maximum}"
+        },
+        "effect_value_not_supported": {
+            "message": "The selected model of {name} does not support effect number {value}"
+        },
+        "integration_unloaded": {
+            "message": "{name} cannot be controlled because its integration is not loaded"
+        },
+        "login_failed": {
+            "message": "{name} did not accept the login it needs before it can be controlled"
+        },
+        "mic_sensitivity_out_of_range": {
+            "message": "The microphone sensitivity of {name} must be from 0 to 100"
+        },
+        "no_connectable_path": {
+            "message": "No Bluetooth adapter or proxy that can connect is in range of {address}"
+        },
+        "original_conflict": {
+            "message": "{name} is also set up in the original ElkBLEDOM integration. Remove it from one of the two"
+        },
+        "rgb_color_not_supported": {
+            "message": "The selected model of {name} does not support RGB colors"
+        },
+        "unsupported_effect": {
+            "message": "The effect {effect} is not available on this light"
+        },
+        "white_not_supported": {
+            "message": "The selected model of {name} does not support adjustable white"
+        }
+    },
+    "issues": {
+        "original_conflict": {
+            "title": "{name} is set up twice",
+            "description": "{name} is set up here and in the original ElkBLEDOM integration. A light accepts only one connection, so the two would keep cutting each other off.\n\nRemove the light from one of them. It starts working here as soon as it is gone from the original."
+        }
+    }
+}

@@ -1,6 +1,6 @@
 """Tests for the clean Home Assistant validation runner."""
 
-from __future__ import annotations
+import re
 
 import pytest
 
@@ -8,19 +8,49 @@ from scripts import validate
 
 
 def test_docker_command_uses_versioned_image_and_read_only_source() -> None:
-    command = validate.docker_command("2026.9.0")
+    command = validate.docker_command("2026.12.3")
 
     assert command[:4] == ["docker", "run", "--rm", "--pull=always"]
     assert f"type=bind,source={validate.ROOT},target=/workspace,readonly" in command
-    assert "ghcr.io/home-assistant/home-assistant:2026.9.0" in command
-    assert "uv pip install --system --index-strategy unsafe-best-match" in command[-1]
-    assert "import aiousbwatcher, bluetooth_adapters, homeassistant" in command[-1]
-    assert "-p no:cacheprovider" in command[-1]
+    assert "ghcr.io/home-assistant/home-assistant:2026.12.3" in command
+    assert command[-3:-1] == ["/bin/sh", "-c"]
+
+
+def test_the_test_package_matches_the_home_assistant_version() -> None:
+    command = validate.docker_command("2026.12.0", "never")
+    assert "HOME_ASSISTANT_VERSION=2026.12.0" in command
+    assert command[command.index("HOME_ASSISTANT_VERSION=2026.12.0") - 1] == "--env"
+    assert '"pytest-homeassistant[bluetooth]==${HOME_ASSISTANT_VERSION}"' in command[-1]
+    requirements = (validate.ROOT / "requirements_test.txt").read_text(encoding="utf-8")
+    pinned = [line for line in requirements.splitlines() if line and not line.startswith("#")]
+    assert all(re.fullmatch(r"[a-z-]+==[0-9.]+", line) for line in pinned)
+    assert {line.split("==")[0] for line in pinned} >= {"mypy", "ruff"}
+
+
+def test_the_checks_run_in_order_and_stop_at_the_first_failure() -> None:
+    script = validate.docker_command("2026.12.3")[-1]
+    steps = [
+        "set -eu",
+        "uv pip install --system --index-strategy unsafe-best-match",
+        "ruff check --no-cache custom_components/elkbledomrite tests scripts",
+        "ruff format --check --no-cache custom_components/elkbledomrite tests scripts",
+        "mypy",
+        "pytest -q -p no:cacheprovider",
+        "coverage report",
+    ]
+    positions = [script.index(step) for step in steps]
+    assert positions == sorted(positions)
+
+
+@pytest.mark.parametrize("pull", ["", "sometimes"])
+def test_docker_command_rejects_unknown_pull_policies(pull: str) -> None:
+    with pytest.raises(ValueError, match="Invalid Docker pull policy"):
+        validate.docker_command("2026.12.3", pull)
 
 
 @pytest.mark.parametrize(
     "version",
-    ["latest", "2026.9", "2026.9.0; echo unsafe", "ghcr.io/example/image:tag"],
+    ["latest", "2026.12", "2026.12.3; echo unsafe", "ghcr.io/example/image:tag"],
 )
 def test_docker_command_rejects_unversioned_or_unsafe_image_tags(version: str) -> None:
     with pytest.raises(ValueError, match="Invalid Home Assistant version"):

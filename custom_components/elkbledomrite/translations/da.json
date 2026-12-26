@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tilføj ELK-BLEDOM",
+        "data": {
+          "address": "MAC-adresse"
+        }
+      },
+      "manual": {
+        "title": "Indtast Bluetooth MAC-adresse",
+        "data": {
+          "address": "MAC-adresse"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "Forsinkelse (sekunder)",
+          "name": "Navn"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke oprette forbindelse til Elkbledom"
+    },
+    "abort": {
+      "not_supported": "Elkbledom-enhed understøttes ikke"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ELK-BLEDOM-indstillinger",
+        "data": {
+          "reset": "Nulstil farven, når lyset tændes",
+          "delay": "Forsinkelse (sekunder)"
+        }
+      }
+    }
+  }
+}

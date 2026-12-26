@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ELK-BLEDOM 추가",
+        "data": {
+          "address": "MAC 주소"
+        }
+      },
+      "manual": {
+        "title": "Bluetooth MAC 주소 입력",
+        "data": {
+          "address": "MAC 주소"
+        }
+      },
+      "settings": {
+        "data": {
+          "delay": "지연 (초)",
+          "name": "이름"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Elkbledom에 연결할 수 없습니다"
+    },
+    "abort": {
+      "not_supported": "Elkbledom 장치는 지원되지 않습니다"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ELK-BLEDOM 옵션",
+        "data": {
+          "reset": "켤 때 색상 초기화",
+          "delay": "지연 (초)"
+        }
+      }
+    }
+  }
+}
