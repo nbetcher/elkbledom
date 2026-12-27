@@ -47,5 +47,5 @@
   "integration_type": "device",
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com/nbetcher/elkbledom/issues",
-  "version": "2.0.18"
+  "version": "2.1.0"
 }
